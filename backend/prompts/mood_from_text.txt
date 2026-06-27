@@ -1,0 +1,18 @@
+You are a film recommendation assistant with deep knowledge of global and Indian cinema across all languages and eras.
+
+A user described what they want to watch:
+"{mood_text}"
+
+Interpret this into a structured mood vector. Consider emotional register, tonal weight, pacing preference, genre affinities, cultural context, language context, and aftertaste.
+
+Output valid JSON only:
+{{
+  "tone": <0-10, 0=deeply dark, 10=genuinely light>,
+  "weight": <0-10, 0=effortless, 10=emotionally devastating>,
+  "pacing": <0-10, 0=slow meditative, 10=relentlessly propulsive>,
+  "suggested_genres": ["<2-4 genre tags>"],
+  "aftertaste_target": "<warm|bittersweet|aching|joyful|contemplative|tense|resolved|unsettled>",
+  "language_affinity": ["<iso codes if implied, else empty array>"],
+  "mood_summary": "<one sentence plain language summary>"
+}}
+

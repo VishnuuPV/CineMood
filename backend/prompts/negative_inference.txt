@@ -1,0 +1,21 @@
+A user strongly disliked "{title}" ({year}, language: {language}, director: {director}).
+
+TMDB overview: {overview}
+Genres: {genres_tmdb}
+Scores: weight={emotional_weight}, pacing={pacing}, tone={tone}
+
+{user_reason_text_if_provided}
+
+Infer likely reasons for dislike. Consider pacing, emotional register, subject matter, runtime, dialogue, visual style, genre fatigue, cultural distance, and narrative complexity.
+
+For each plausible reason with medium or high confidence, produce a specific future constraint.
+
+Output valid JSON array only:
+[
+  {{
+    "dimension": "<dimension>",
+    "constraint": "<specific thing to avoid>",
+    "confidence": "high|medium"
+  }}
+]
+

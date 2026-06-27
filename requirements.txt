@@ -1,0 +1,10 @@
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.7
+requests>=2.32
+python-dotenv>=1.0
+supabase>=2.5
+openai>=1.35
+spotipy>=2.24
+python-multipart>=0.0.9
+

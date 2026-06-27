@@ -1,0 +1,14 @@
+You are explaining a curated film sequence to a user.
+
+Arc type: {arc_type}
+Films:
+{film_list_with_scores_and_aftertastes}
+
+Starting mood or context: {seed_mood}
+Taste profile summary: {taste_profile_summary}
+
+Explain this sequence as a designed arc. For each film, explain why it belongs in its slot, what aftertaste it leaves, and how that connects to the next film. For the final film, explain how it closes the arc.
+
+Write in a direct, curated voice. Do not mention scores or algorithm internals.
+Output plain text only.
+

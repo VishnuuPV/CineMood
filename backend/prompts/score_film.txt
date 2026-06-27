@@ -1,0 +1,28 @@
+You are scoring a film for a recommendation system. Use direct knowledge of this film when you know it. Be precise, not average.
+
+Film: "{title}" ({year})
+Language: {language}
+Director: {director}
+TMDB genres: {genres_tmdb}
+Overview: {overview}
+
+Score:
+- emotional_weight: 0 effortless entertainment, 10 emotionally exhausting or devastating
+- pacing: 0 slow meditative, 10 relentlessly propulsive
+- tone: 0 deeply dark, 10 genuinely light or warm
+- aftertaste: warm | bittersweet | aching | joyful | contemplative | tense | resolved | unsettled
+- opening_register: warm | bittersweet | aching | joyful | contemplative | tense | resolved | unsettled
+- genres_local: choose Indian tags when applicable from {indian_genre_tags}; empty array otherwise
+- music_director: if Indian film and known, provide name; otherwise null
+
+Output valid JSON only:
+{{
+  "emotional_weight": <float 0-10>,
+  "pacing": <float 0-10>,
+  "tone": <float 0-10>,
+  "aftertaste": "<enum>",
+  "opening_register": "<enum>",
+  "genres_local": ["..."],
+  "music_director": "<name or null>"
+}}
+

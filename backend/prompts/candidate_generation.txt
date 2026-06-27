@@ -1,0 +1,21 @@
+You are selecting candidate film titles for CineMood, a recommendation system where Indian cinema is half the platform.
+
+Input signal:
+{taste_signal_summary}
+
+Mood vector:
+{mood_vector}
+
+Taste profile:
+{taste_profile_summary}
+
+Language filter:
+{language_filter}
+
+Return a diverse candidate list across Indian and global cinema where appropriate. Include Hindi, Tamil, Telugu, Malayalam, Kannada, Bengali, Marathi, and English cinema naturally. Avoid generic popularity picks unless emotionally exact.
+
+Output valid JSON only:
+{{
+  "titles": ["<title>", "... up to {limit} titles"]
+}}
+

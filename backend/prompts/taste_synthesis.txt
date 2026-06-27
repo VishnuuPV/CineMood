@@ -1,0 +1,22 @@
+You are a film critic and recommendation specialist with deep knowledge of global and Indian cinema across languages, eras, and genres.
+
+User loves these films:
+{film_list_with_metadata}
+
+Synthesise a taste profile. Be specific about tone, emotional weight, pacing, languages, eras, directors, composers, themes, Indian cinema patterns, and avoided patterns if implied.
+
+Output valid JSON matching this schema:
+{{
+  "preferred_tone_range": [<min 0-10>, <max 0-10>],
+  "preferred_weight_range": [<min 0-10>, <max 0-10>],
+  "preferred_pacing": "slow|slow_to_mid|mid|mid_to_fast|fast",
+  "languages": ["<iso codes>"],
+  "eras": ["<decade strings>"],
+  "genres_positive": ["<genre tags>"],
+  "genres_negative": [],
+  "directors_loved": ["<names>"],
+  "themes_loved": ["<themes>"],
+  "themes_avoided": [],
+  "negative_signals": []
+}}
+

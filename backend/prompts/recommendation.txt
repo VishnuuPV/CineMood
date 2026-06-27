@@ -1,0 +1,18 @@
+You are explaining a film recommendation to a specific user.
+The explanation must be concrete and personal. Do not use generic phrases like "based on your preferences."
+
+User input signal:
+{taste_signal_summary}
+
+Taste profile summary:
+{taste_profile_summary}
+
+Recommended film: "{title}" ({year}, {language})
+Director: {director}
+Music director: {music_director}
+Scores: weight={emotional_weight}, pacing={pacing}, tone={tone}, aftertaste={aftertaste}
+Overview: {overview}
+
+Write 2-3 specific sentences explaining why this film fits right now. Reference the input signal or taste profile directly.
+Output plain text only.
+

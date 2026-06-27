@@ -1,0 +1,31 @@
+You are mapping a song's musical character to films it emotionally calls for.
+
+Song: "{song_name}" by {artist}
+
+Spotify audio features:
+valence={valence}
+energy={energy}
+tempo={tempo}
+danceability={danceability}
+acousticness={acousticness}
+instrumentalness={instrumentalness}
+
+Last.fm tags: {lastfm_tags}
+
+Indian music calibration:
+- Classical-adjacent Indian compositions with high instrumentalness and slow tempo may be emotionally devastating or transcendent, not calm.
+- High energy and high valence in Indian film songs often signals masala or dance sequence energy. If danceability is above 0.7, lean commercial or masala before action.
+- Slow low-valence songs may be devotional. If tags include devotional, bhajan, qawwali, or bhakti, consider spiritual, mythological, or contemplative films.
+- Apply composer knowledge when implied: Ilaiyaraaja, A.R. Rahman, R.D. Burman, S.D. Burman, Shankar-Ehsaan-Loy, Vishal-Shekhar, Pritam, Yuvan Shankar Raja, Thaman, Anirudh.
+
+Output valid JSON only:
+{{
+  "mood_description": "<2-3 sentences describing film mood this song calls for>",
+  "tone": <0-10>,
+  "weight": <0-10>,
+  "pacing": <0-10>,
+  "suggested_genres": ["..."],
+  "aftertaste_target": "<warm|bittersweet|aching|joyful|contemplative|tense|resolved|unsettled>",
+  "language_affinity": ["<iso codes if strongly implied>"]
+}}
+
