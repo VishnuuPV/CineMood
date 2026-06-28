@@ -88,7 +88,7 @@ class Settings:
     lastfm_api_key: str | None = os.getenv("LASTFM_API_KEY") or None
     groq_api_key: str | None = os.getenv("GROQ_API_KEY") or None
     groq_model_fast: str = os.getenv("GROQ_MODEL_FAST", "llama-3.1-8b-instant")
-    groq_model_quality: str = os.getenv("GROQ_MODEL_QUALITY", "llama-3.1-70b-versatile")
+    groq_model_quality: str = os.getenv("GROQ_MODEL_QUALITY", "llama-3.3-70b-versatile")
     groq_embed_model: str = os.getenv("GROQ_EMBED_MODEL", "nomic-embed-text")
     supabase_url: str | None = os.getenv("SUPABASE_URL") or None
     supabase_anon_key: str | None = os.getenv("SUPABASE_ANON_KEY") or None

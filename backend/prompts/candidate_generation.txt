@@ -14,6 +14,8 @@ Language filter:
 
 Return a diverse candidate list across Indian and global cinema where appropriate. Include Hindi, Tamil, Telugu, Malayalam, Kannada, Bengali, Marathi, and English cinema naturally. Avoid generic popularity picks unless emotionally exact.
 
+Each title must be formatted exactly as "<Title> (<Year>)" — the original film title only, followed by its release year in parentheses. Do not prefix it with a language name, label, or any other text.
+
 Output valid JSON only:
 {{
   "titles": ["<title>", "... up to {limit} titles"]

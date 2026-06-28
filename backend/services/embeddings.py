@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import math
 
-from backend.services.errors import ServiceUnavailable
+from backend.services.errors import ServiceUnavailable, UpstreamError
 from backend.services.groq_client import GroqClient
 
 
@@ -16,7 +16,7 @@ class EmbeddingService:
     def embed(self, text: str) -> list[float]:
         try:
             return GroqClient().embed(text)
-        except ServiceUnavailable:
+        except (ServiceUnavailable, UpstreamError):
             return self._local_embed(text)
 
     def _local_embed(self, text: str) -> list[float]:

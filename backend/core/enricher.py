@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 from typing import Any
 
@@ -31,6 +32,18 @@ def _year(release_date: str | None) -> int | None:
 
 def _genres(movie: dict[str, Any]) -> list[str]:
     return [genre["name"] for genre in movie.get("genres", []) if genre.get("name")]
+
+
+_TRAILING_YEAR = re.compile(r"^(.*?)\s*\((\d{4})\)\s*$")
+_LEADING_LABEL = re.compile(r"^[A-Za-z]+\s*[:\-]\s+(?=\S)")
+
+
+def _split_title_year(raw: str) -> tuple[str, int | None]:
+    cleaned = _LEADING_LABEL.sub("", raw.strip())
+    match = _TRAILING_YEAR.match(cleaned)
+    if match:
+        return match.group(1).strip(), int(match.group(2))
+    return cleaned, None
 
 
 def _language_code(value: str | None) -> str | None:
@@ -119,14 +132,15 @@ class FilmEnricher:
             return film
 
     def search_and_enrich(self, title: str) -> FilmRecord | None:
+        clean_title, year = _split_title_year(title)
         try:
-            match = self._tmdb().best_match(title)
+            match = self._tmdb().best_match(clean_title)
         except ServiceUnavailable:
             match = None
         if match:
             return self.get_or_enrich(int(match["id"]))
         try:
-            omdb_match = OMDBClient().by_title(title)
+            omdb_match = OMDBClient().by_title(clean_title, year=year)
         except (ServiceUnavailable, UpstreamError):
             return None
         imdb_id = omdb_match.get("imdbID")
